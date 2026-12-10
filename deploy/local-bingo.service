@@ -1,0 +1,20 @@
+[Unit]
+Description=Local Bingo game and control panel
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/LocalBingo
+ExecStart=/usr/bin/node %h/LocalBingo/server.mjs
+Environment=NODE_ENV=production
+Environment=HOST=0.0.0.0
+Environment=PORT=8090
+Environment=DATA_DIR=%h/.local/share/local-bingo
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

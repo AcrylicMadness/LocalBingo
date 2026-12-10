@@ -1,0 +1,13 @@
+[Unit]
+Description=Advertise bingo.vault-mini.local through Avahi
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/LocalBingo/deploy/publish-hostname.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

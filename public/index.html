@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142646">
+  <title>Local Bingo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/game.mjs"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Local Bingo home"><span class="brand-icon" aria-hidden="true">✦</span> Local Bingo</a>
+      <a class="quiet-link" href="/admin">Control panel</a>
+    </header>
+    <main>
+      <div class="game-heading">
+        <div><h1 id="set-name">Getting your board…</h1><p class="subtitle">Mark the moments. Call the chaos.</p></div>
+        <button id="new-board" class="button secondary" type="button" disabled>New board</button>
+      </div>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <div class="board-topline"><p id="progress">24 possibilities. One free square.</p><p id="bingo-status" class="bingo-status" role="status"></p></div>
+      <div class="column-letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+      <div id="board" class="board" role="group" aria-label="Bingo board" aria-busy="true"></div>
+      <div class="board-footer"><p>Tap a square to mark it. Five in a row is bingo.</p><p id="save-status" role="status">Your board saves in this browser.</p></div>
+      <noscript><p class="notice">Enable JavaScript to play Bingo and save your board.</p></noscript>
+    </main>
+    <footer class="site-footer">A little luck. A lot of questionable predictions.</footer>
+  </div>
+  <dialog id="new-board-dialog">
+    <form method="dialog"><h2>Deal a new board?</h2><p>Your current layout and marks will be replaced in this browser.</p><div class="dialog-actions"><button class="button secondary" value="cancel" autofocus>Keep playing</button><button class="button primary" value="confirm">Deal new board</button></div></form>
+  </dialog>
+</body>
+</html>

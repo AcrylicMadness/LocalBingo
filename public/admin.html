@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142646">
+  <title>Control panel · Local Bingo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true">✦</span> Local Bingo</a><a class="quiet-link" href="/">Back to game</a></header>
+    <main>
+      <div class="admin-heading"><h1>Control panel</h1><p class="subtitle">Set the scene for everyone playing.</p></div>
+      <p id="admin-status" class="notice" role="status" hidden></p>
+      <div class="admin-layout">
+        <aside class="set-sidebar" aria-label="Bingo sets">
+          <div class="sidebar-heading"><h2>Your sets</h2><button id="reload" class="text-button" type="button">Reload sets</button></div>
+          <div id="set-list" class="set-list"><p>Loading sets…</p></div>
+          <button id="create-set" class="button secondary full-width" type="button" disabled>+ Create a set</button>
+        </aside>
+        <section class="editor" aria-labelledby="editor-title">
+          <div class="editor-heading"><h2 id="editor-title">Edit set</h2><span id="active-badge" class="badge" hidden>Active for everyone</span></div>
+          <p id="editor-help" class="muted">Choose a set or create a new one.</p>
+          <form id="set-form">
+            <label for="set-title">Set name</label>
+            <input id="set-title" name="name" maxlength="80" placeholder="e.g. The Game Awards 2026" required disabled>
+            <div class="phrases-label"><label for="phrases">Phrases</label><span id="phrase-count" class="muted">0 / 24 minimum</span></div>
+            <p id="phrase-help" class="field-help">One per line. At least 24 unique phrases, up to 160 characters each. The center “Free” square is included automatically.</p>
+            <textarea id="phrases" name="phrases" rows="16" aria-describedby="phrase-help phrase-count" spellcheck="true" placeholder="A wildly specific prediction&#10;An extremely unlikely plot twist&#10;Something that will absolutely happen" required disabled></textarea>
+            <p id="validation" class="validation" aria-live="polite"></p>
+            <div class="editor-actions"><button id="save" class="button primary" type="submit" disabled>Save changes</button><button id="activate" class="button secondary" type="button" hidden>Make active</button><button id="delete" class="text-button danger" type="button" hidden>Delete set</button></div>
+          </form>
+        </section>
+      </div>
+      <p class="admin-note">Switching sets or saving changes to the active set gives everyone a fresh board. Inactive sets can be edited without interrupting the game.</p>
+      <noscript><p class="notice">Enable JavaScript to manage Bingo sets.</p></noscript>
+    </main>
+  </div>
+  <dialog id="confirmation"><form method="dialog"><h2 id="confirmation-title"></h2><p id="confirmation-message"></p><div class="dialog-actions"><button class="button secondary" value="cancel" autofocus>Cancel</button><button id="confirmation-action" class="button primary" value="confirm">Continue</button></div></form></dialog>
+</body>
+</html>
